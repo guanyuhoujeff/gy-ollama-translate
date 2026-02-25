@@ -27,6 +27,8 @@ gy-ollama-translate/
 │   ├── __init__.py
 │   └── test_token_chunker.py      # 針對 TokenChunker 的測試與範例腳本
 ├── .env.example                   # 環境變數範例檔
+├── Dockerfile                     # Dockerfile
+├── docker-compose.yml             # docker-compose.yml
 ├── requirements.txt               # 專案相依套件清單
 ├── README.md                      # 英文說明文件
 └── zh_README.md                   # 中文說明文件
@@ -146,6 +148,28 @@ uv run python scripts/ollama_translate.py
 uv run pytest tests/
 # 或者直接執行腳本觀察分塊結果：
 uv run python tests/test_token_chunker.py
+```
+
+## Docker 部署
+
+本專案已提供 `Dockerfile` 與 `docker-compose.yml`，可以快速將服務容器化部署。
+
+### 使用 Docker 建置與執行
+```bash
+# 建置映像
+docker build -t gy-ollama-translate .
+
+# 執行容器（讀取 .env 內的設定）
+docker run -d -p 8000:8000 --env-file .env --name gy-translate gy-ollama-translate
+```
+
+### 使用 Docker Compose（推薦）
+```bash
+# 啟動（自動 build + run）
+docker compose up -d
+
+# 停止
+docker compose down
 ```
 
 ## 開源授權暨致謝 (License & Acknowledgement)

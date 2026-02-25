@@ -29,6 +29,8 @@ gy-ollama-translate/
 ├── .env.example                   # Example environment variables file
 ├── requirements.txt               # Project dependencies
 ├── README.md                      # English documentation
+├── Dockerfile                     # Dockerfile
+├── docker-compose.yml             # docker-compose.yml
 └── zh_README.md                   # Traditional Chinese documentation
 ```
 
@@ -146,6 +148,28 @@ This executes a synchronous iteration loop to Ollama, complete with a `tqdm` pro
 uv run pytest tests/
 # Or execute the script directly to inspect chunking behaviors:
 uv run python tests/test_token_chunker.py
+```
+
+## Docker Deployment
+
+This project includes a `Dockerfile` and `docker-compose.yml` for containerized deployment.
+
+### Build & Run with Docker
+```bash
+# Build the image
+docker build -t gy-ollama-translate .
+
+# Run the container (reads settings from .env)
+docker run -d -p 8000:8000 --env-file .env --name gy-translate gy-ollama-translate
+```
+
+### Using Docker Compose (Recommended)
+```bash
+# Start (auto build + run)
+docker compose up -d
+
+# Stop
+docker compose down
 ```
 
 ## License & Acknowledgement
